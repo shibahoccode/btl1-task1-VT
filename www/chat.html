@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Chat Room - Võ Tiến</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+    <div>
+        <h1>Võ Tiến Chat Room</h1>
+        <img src="/images/welcome.png" alt="Võ Tiến" width="500" height="300">
+
+        <hr>
+
+        <div id="chat-window"
+            style="border:1px solid #ccc; padding:10px; width:500px; height:300px; overflow-y:scroll; background:#f9f9f9;">
+        </div>
+
+        <form id="chat-form">
+            <input type="text" id="message" placeholder="Nhập tin nhắn..." style="width:400px;" />
+            <input type="submit" value="Gửi" />
+        </form>
+    </div>
+
+    <script>
+        var chatForm = document.getElementById("chat-form");
+        var chatWindow = document.getElementById("chat-window");
+
+        chatForm.onsubmit = function (e) {
+            e.preventDefault();
+            var msgInput = document.getElementById("message");
+            if (msgInput.value.trim() === "") return;
+
+            var msgDiv = document.createElement("div");
+            msgDiv.textContent = "Bạn: " + msgInput.value;
+            chatWindow.appendChild(msgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+
+            msgInput.value = "";
+        };
+    </script>
+</body>
+
+</html>
