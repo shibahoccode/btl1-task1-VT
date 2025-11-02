@@ -7,6 +7,8 @@ class WeApRous:
     def route(self, path, methods=["GET"]):
         def decorator(func):
             ## TODO
+            self.routes[path] = (func, methods)
+            return func 
         return decorator
 
     def prepare_address(self, ip, port):

@@ -11,7 +11,7 @@
 #
 
 from .backend import create_backend
-from .proxy import run_proxy
+#from .proxy import run_proxy
 from .weaprous import WeApRous
 from .response import Response
 from .request import Request

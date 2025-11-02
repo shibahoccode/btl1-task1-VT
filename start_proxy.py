@@ -7,6 +7,11 @@ HOSTS = {
         "policy": "round-robin",
         "index": 0
     },
+       "localhost:8080": {  
+        "backends": ["app:9001"],
+        "policy": "round-robin",
+        "index": 0
+    }
 }
 
 def select_backend(host):
@@ -16,6 +21,9 @@ def select_backend(host):
     backends = cfg["backends"]
     if cfg["policy"] == "round-robin":
         ## TODO
+        backend = backends[cfg["index"] % len(backends)]
+        cfg["index"] = (cfg["index"] + 1) % len(backends)
+        return backend
     else:
         return backends[0]
 
@@ -37,6 +45,8 @@ def handle_client(client_socket):
             headers[k.strip()] = v.strip()
 
     ## TODO hostname, port 
+    backend = select_backend(headers["Host"])
+    hostname, port = backend.split(":")
     
     remote = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     remote.connect((hostname, int(port)))
